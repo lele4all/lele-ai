@@ -41,19 +41,21 @@ Chosen option: **1**, with **`qwen3.5:2b-q4_K_M`** (Qwen3.5 2B, 4-bit, Apache 2.
 [`check-models.py`](../../models/check-models.py) grades 40 tasks with plain rules. A model passes with at least 90% correct
 runs, a median answer under 30 seconds, and a model server under 2.5 GB.
 
-Results of the [`model-check` workflow](https://github.com/lele4all/lele-ai/actions/runs/51173761665) on 22 December 2026:
-five runs per task on a GitHub runner with 4 vCPUs and no GPU, Ollama 0.40.25.
+Results of the `model-check` workflow on 22 December 2026, on GitHub runners with 4 vCPUs and no GPU, Ollama 0.40.25. The
+workflow ran twice ([first](https://github.com/lele4all/lele-ai/actions/runs/51173761665),
+[second](https://github.com/lele4all/lele-ai/actions/runs/51179586802)), each time with five runs per task.
 
-| Model | Download | Peak memory | Correct | Median answer | Slowest answer | Result |
+| Model | Download | Highest peak memory | Correct, first and second | Median answer | Slowest answer | Result |
 | --- | --- | --- | --- | --- | --- | --- |
-| `qwen3.5:2b-q4_K_M` | 1.9 GB | 2.46 GB | 196 of 200 (98%) | 2.2 s | 4.1 s | **Pass** |
-| `granite4.2:3b` | 2.2 GB | 3.05 GB | 188 of 200 (94%) | 3.9 s | 38.8 s | Over the memory limit |
-| `qwen3.5:4b` | 3.3 GB | 4.33 GB | 185 of 200 (92.5%) | 6.4 s | 14.8 s | Over the memory limit |
+| `qwen3.5:2b-q4_K_M` | 1.9 GB | 2.46 GB | 196 and 191 of 200 | 2.2 s and 2.1 s | 4.1 s | **Pass** |
+| `granite4.2:3b` | 2.2 GB | 3.19 GB | 188 and 187 of 200 | 3.9 s and 3.6 s | 38.8 s | Over the memory limit |
+| `qwen3.5:4b` | 3.3 GB | 4.33 GB | 185 and 194 of 200 | 6.4 s and 10.4 s | 23.7 s | Over the memory limit |
 
-The smallest model was also the most accurate and the fastest here. This says nothing about harder tasks than these 40.
+All three models pass on accuracy and speed, and memory decides. The accuracy of the two Qwen models is too close to rank:
+each one scored higher in one of the two checks.
 
-A second set of five runs in a cloud container, limited to AVX2 instructions to resemble an older laptop, gave the default
-model the same score, 196 of 200, with a median of 3.7 s and the same memory peak.
+Five more runs per task in a cloud container, limited to AVX2 instructions to resemble an older laptop, gave the default
+model 196 of 200, with a median of 3.7 s and a peak of 2.46 GB.
 
 - **The prompts were corrected before these runs, using failures of Qwen and Granite.** The first version gave an ambiguous
   instruction for questions the text does not answer, did not describe the categories, and did not forbid a currency symbol
