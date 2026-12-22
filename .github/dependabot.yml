@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # Ollama and the model tags are pinned in models/ and reviewed quarterly (ADR-0005).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
+  # The API client, pinned in models/requirements.txt.
+  - package-ecosystem: pip
+    directory: /models
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: ci

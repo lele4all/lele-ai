@@ -1,0 +1,9 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+# Never commit API keys. Copy models/hosted.sh.example to models/hosted.sh and edit the copy.
+.env
+models/hosted.sh
+# Output of the model check
+models/results/
