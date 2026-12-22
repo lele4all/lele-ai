@@ -55,11 +55,11 @@ The smallest model was also the most accurate and the fastest here. This says no
 A second set of five runs in a cloud container, limited to AVX2 instructions to resemble an older laptop, gave the default
 model the same score, 196 of 200, with a median of 3.7 s and the same memory peak.
 
-- **The prompts were corrected before these runs, using failures of Qwen and Granite.** The first version gave an ambiguous instruction for questions the text does
-  not answer, did not describe the categories, and did not forbid a currency symbol in prices. The
-  40 tasks and the thresholds did not change.
-- **One run is not enough.** Two earlier single runs of the default model scored 40 and 37 of 40. Judge a
-  model on repeated runs.
+- **The prompts were corrected before these runs, using failures of Qwen and Granite.** The first version gave an ambiguous
+  instruction for questions the text does not answer, did not describe the categories, and did not forbid a currency symbol
+  in prices. The 40 tasks and the thresholds did not change.
+- **One run is not enough.** Two earlier single runs of the default model scored 40 and 37 of 40. Judge a model on repeated
+  runs.
 - **The memory margin is thin.** The default model peaked at 2.46 GB of the 2.5 GB allowed. A larger context would exceed it.
 - The script grades accuracy and speed. The workflow reports the memory peak, and a person compares it with the limit.
 - Speed on the maintainer's laptop is not measured yet.
@@ -71,8 +71,7 @@ model the same score, 196 of 200, with a median of 3.7 s and the same memory pea
 - Without a schema in the prompt and a `pattern` for the price, Qwen3.5 2B added a currency symbol to prices. Lessons
   validate every structured reply.
 - Its [default context window is 4,096 tokens](https://github.com/ollama/ollama/blob/main/docs/faq.mdx), and the request cannot
-  change it. Lessons stay below that size, because a
-  larger window needs more memory.
+  change it. Lessons stay below that size, because a larger window needs more memory.
 - Some providers offer the format mainly for testing, as
   [Anthropic does](https://platform.claude.com/docs/en/cli-sdks-libraries/libraries/openai-sdk). The lesson on switching
   providers therefore also shows an adapter for a native SDK.
