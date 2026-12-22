@@ -41,20 +41,24 @@ Chosen option: **1**, with **`qwen3.5:2b-q4_K_M`** (Qwen3.5 2B, 4-bit, Apache 2.
 [`check-models.py`](../../models/check-models.py) grades 40 tasks with plain rules. A model passes with at least 90% correct
 runs, a median answer under 30 seconds, and a model server under 2.5 GB.
 
-First measurements, 22 December 2026, on a cloud container with 4 vCPUs and no GPU, Ollama 0.40.25 limited to
-AVX2 instructions to resemble an older laptop.
+Results of the [`model-check` workflow](https://github.com/lele4all/lele-ai/actions/runs/51173761665) on 22 December 2026:
+five runs per task on a GitHub runner with 4 vCPUs and no GPU, Ollama 0.40.25.
 
-| Model | Download | Peak memory | Correct, five runs per task | Median answer |
-| --- | --- | --- | --- | --- |
-| `qwen3.5:2b-q4_K_M` | 1.9 GB | 2.5 GB (2.46) | 196 of 200 (98%) | 3.7 s |
-| `granite4.2:3b` | 2.2 GB | 2.9 GB | not comparable, see below | |
-| `qwen3.5:4b` | 3.3 GB | 3.7 GB | not run: over the memory budget | |
-| `qwen3.5:0.8b` | 1.3 GB | 1.7 GB | not run to the end | |
+| Model | Download | Peak memory | Correct | Median answer | Slowest answer | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| `qwen3.5:2b-q4_K_M` | 1.9 GB | 2.46 GB | 196 of 200 (98%) | 2.2 s | 4.1 s | **Pass** |
+| `granite4.2:3b` | 2.2 GB | 3.05 GB | 188 of 200 (94%) | 3.9 s | 38.8 s | Over the memory limit |
+| `qwen3.5:4b` | 3.3 GB | 4.33 GB | 185 of 200 (92.5%) | 6.4 s | 14.8 s | Over the memory limit |
 
-- **The test was corrected during this run.** The first version gave an ambiguous instruction for questions the text does
-  not answer, did not describe the categories, and did not forbid a currency symbol in prices. Granite scored 33 of 40 on
-  that version. The 40 tasks and the thresholds did not change.
-- **One run is not enough.** Before the five runs, two single runs with the same settings scored 40 and 37 of 40. Judge a
+The smallest model was also the most accurate and the fastest here. This says nothing about harder tasks than these 40.
+
+A second set of five runs in a cloud container, limited to AVX2 instructions to resemble an older laptop, gave the default
+model the same score, 196 of 200, with a median of 3.7 s and the same memory peak.
+
+- **The prompts were corrected before these runs, using failures of Qwen and Granite.** The first version gave an ambiguous instruction for questions the text does
+  not answer, did not describe the categories, and did not forbid a currency symbol in prices. The
+  40 tasks and the thresholds did not change.
+- **One run is not enough.** Two earlier single runs of the default model scored 40 and 37 of 40. Judge a
   model on repeated runs.
 - **The memory margin is thin.** The default model peaked at 2.46 GB of the 2.5 GB allowed. A larger context would exceed it.
 - The script grades accuracy and speed. The workflow reports the memory peak, and a person compares it with the limit.
