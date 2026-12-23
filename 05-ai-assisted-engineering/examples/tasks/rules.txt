@@ -1,0 +1,19 @@
+Write the Python function apply_coupon(total, coupon, today).
+
+Goal: the checkout of the shop shows the total after a coupon.
+
+Inputs:
+- total: a Decimal, 0 or more, in EUR
+- coupon: None, or a dict {"percent": int, "minimum": Decimal, "last_day": date}
+- today: a date
+
+Rules:
+- Without a coupon, return the total unchanged.
+- The coupon is valid on its last day, and not after it.
+- The total must be equal to or larger than the minimum.
+- If the coupon is not valid for this order, raise ValueError with a short reason.
+- Round the result to 2 decimals with ROUND_HALF_UP. Never use float.
+
+Example: total Decimal("50.00"), 10 percent, minimum Decimal("20.00") gives Decimal("45.00").
+
+Do not print, do not read files, and use only the standard library.

@@ -34,7 +34,7 @@ and skips the levels that do not apply ([ADR-0001](docs/adr/0001-scope-topics-an
 | [`04-agents-and-tools`](04-agents-and-tools/README.md) | The agent loop, tool design, MCP, prompt injection, human approval, and the guided project |
 | [`05-ai-assisted-engineering`](05-ai-assisted-engineering/README.md) | Working with coding agents: instructions, tasks, review, and verification |
 
-Start with [`01-model-apis`](01-model-apis/README.md). `05-ai-assisted-engineering` lists the lessons planned for levels `00` to `02`.
+Start with [`01-model-apis`](01-model-apis/README.md). Every topic has its levels `00` to `02`.
 Progress is shown by level, not by maturity labels:
 
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
@@ -43,7 +43,7 @@ Progress is shown by level, not by maturity labels:
 | `02-evaluation` | ✅ | ✅ | ✅ | | | |
 | `03-retrieval` | ✅ | ✅ | ✅ | | | |
 | `04-agents-and-tools` | ✅ | ✅ | ✅ | | | |
-| `05-ai-assisted-engineering` | | | | | | |
+| `05-ai-assisted-engineering` | ✅ | ✅ | ✅ | | | |
 
 Legend: ✅ available · 🚧 in progress · blank: not started.
 
@@ -66,7 +66,8 @@ The default model, Qwen3.5 2B, was chosen by the [model check](models/README.md#
 
 Each finished topic has an `interview/` folder with questions, the reasoning behind good answers, and likely follow-up questions.
 Start with [Model APIs](01-model-apis/interview/README.md), [Evaluation](02-evaluation/interview/README.md),
-[Retrieval](03-retrieval/interview/README.md), and [Agents and tools](04-agents-and-tools/interview/README.md).
+[Retrieval](03-retrieval/interview/README.md), [Agents and tools](04-agents-and-tools/interview/README.md), and
+[AI-assisted engineering](05-ai-assisted-engineering/interview/README.md).
 
 ## Decisions
 

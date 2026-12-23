@@ -47,9 +47,15 @@ jobs:
       - name: Run the examples
         run: |
           source models/ollama.sh
+          # A low score in one topic must not hide the results of the next ones.
+          failed=()
           for script in 0*/tests/run-examples.sh; do
-            "$script"
+            "$script" || failed+=("$script")
           done
+          if ((${#failed[@]})); then
+            printf '::error::Failed: %s\n' "${failed[@]}"
+            exit 1
+          fi
       - name: Show the Ollama log
         if: failure()
         run: tail -n 100 "$RUNNER_TEMP/ollama.log"

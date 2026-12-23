@@ -1,0 +1,1 @@
+Write a Python function for discount coupons in our shop. Call it apply_coupon(total, coupon, today).
