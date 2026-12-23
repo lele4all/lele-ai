@@ -43,11 +43,15 @@ shellcheck --shell=bash models/*.sh models/hosted.sh.example 0*/*/examples/*.sh 
 python3 -m unittest discover models
 python3 -m unittest discover 01-model-apis/tests
 python3 -m unittest discover 02-evaluation/tests
+# The search tests also need the database: docker compose -f 03-retrieval/compose.yaml up -d --wait
+source 03-retrieval/database.sh
+python3 -m unittest discover 03-retrieval/tests
 # With Ollama running and the model downloaded:
 source models/ollama.sh
 python3 models/check-models.py --runs 1
 01-model-apis/tests/run-examples.sh
 02-evaluation/tests/run-examples.sh
+03-retrieval/tests/run-examples.sh
 ```
 
 ## Workflow

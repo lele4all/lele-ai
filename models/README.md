@@ -13,6 +13,7 @@ server that accepts the Chat Completions format.
 | `LLM_BASE_URL` | Address of the server |
 | `LLM_API_KEY` | Key for a hosted provider; Ollama ignores it |
 | `LLM_MODEL` | Model name |
+| `LLM_EMBEDDING_MODEL` | Embedding model, used from [`03-retrieval`](../03-retrieval/README.md) on |
 | `LLM_REASONING_EFFORT` | `none` turns reasoning off in local models that support it; empty leaves the field out |
 
 | Profile | Use | Cost |
@@ -38,6 +39,8 @@ export PATH="$HOME/.local/bin:$PATH"
 source models/ollama.sh
 ollama pull "$LLM_MODEL"
 ```
+
+[`03-retrieval`](../03-retrieval/README.md) also needs the embedding model: `ollama pull "$LLM_EMBEDDING_MODEL"`.
 
 ## Memory
 

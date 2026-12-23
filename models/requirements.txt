@@ -1,2 +1,4 @@
 # Client for the Chat Completions format. It works with any compatible server, including a local Ollama.
 openai==3.75.0
+# Driver for PostgreSQL, used from 03-retrieval on.
+psycopg[binary]==3.3.11

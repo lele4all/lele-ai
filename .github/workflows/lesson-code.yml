@@ -1,6 +1,6 @@
 name: lesson-code
 
-# Tests the code of the lessons against a fake server (ADR-0005). They call no model and need no secret.
+# Tests the code of the lessons with fakes and a real database (ADR-0005). They call no model and need no secret.
 
 on:
   push:
@@ -24,8 +24,11 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: ShellCheck
         run: shellcheck --shell=bash 0*/*/examples/*.sh 0*/tests/*.sh
+      - name: Start the database of 03-retrieval
+        run: docker compose -f 03-retrieval/compose.yaml up -d --wait
       - name: Unit tests
         run: |
+          source 03-retrieval/database.sh
           python3 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --quiet -r models/requirements.txt
           for tests in 0*/tests; do

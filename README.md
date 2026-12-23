@@ -41,7 +41,7 @@ Progress is shown by level, not by maturity labels:
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
 | `01-model-apis` | ✅ | ✅ | ✅ | | | |
 | `02-evaluation` | ✅ | ✅ | ✅ | | | |
-| `03-retrieval` | | | | | | |
+| `03-retrieval` | ✅ | ✅ | ✅ | | | |
 | `04-agents-and-tools` | | | | | | |
 | `05-ai-assisted-engineering` | | | | | | |
 
@@ -65,7 +65,8 @@ The default model, Qwen3.5 2B, was chosen by the [model check](models/README.md#
 ## Interview preparation
 
 Each finished topic has an `interview/` folder with questions, the reasoning behind good answers, and likely follow-up questions.
-Start with [Model APIs](01-model-apis/interview/README.md) and [Evaluation](02-evaluation/interview/README.md).
+Start with [Model APIs](01-model-apis/interview/README.md), [Evaluation](02-evaluation/interview/README.md), and
+[Retrieval](03-retrieval/interview/README.md).
 
 ## Decisions
 
