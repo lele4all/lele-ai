@@ -89,5 +89,4 @@ Do [exercise 1](exercises/README.md#exercise-1--measuring-retrieval).
 
 ## Further reading
 
-- [Evaluation of ranked retrieval results](https://nlp.stanford.edu/IR-book/html/htmledition/evaluation-of-ranked-retrieval-results-1.html),
-  from *Introduction to Information Retrieval*
+- [Mean reciprocal rank](https://en.wikipedia.org/wiki/Mean_reciprocal_rank)
