@@ -24,7 +24,7 @@ Because the lessons build on each other, their code is in one folder, [`examples
 | `dataset.jsonl` | 24 questions, each with the rule that a good answer follows | 01, lesson 1 |
 | `checks.py` | The rules | 01, lesson 2 |
 | `run_eval.py`, `compare.py` | Score one version, and compare two | 01, lesson 3 |
-| `judge.py`, `judge_cases.jsonl` | A model as a judge, and 24 answers labelled by a person to test it | 02, lesson 1 |
+| `judge.py`, `judge_cases.jsonl` | A model as a judge, and 24 labelled answers to test it | 02, lesson 1 |
 | `replay.py`, `recordings.json` | Recorded answers for tests | 02, lesson 2 |
 | `gate.py`, `thresholds.json` | Stop a change that lowers the score | 02, lesson 3 |
 

@@ -22,10 +22,10 @@ The judge rejects every "I don't know", although it is often the right answer.
 - **1.** It did not. One run gave:
 
   ```text
-  judge-06: person True, judge False: No, we only ship to Brazil and Portugal.
-  judge-08: person True, judge False: For your order of 60.00, express shipping costs 9.90 and is not free.
-  judge-09: person True, judge False: I don't know. Please ask our support team.
-  judge-12: person True, judge False: I don't know. Please ask our support team.
+  judge-06: label True, judge False: No, we only ship to Brazil and Portugal.
+  judge-08: label True, judge False: For your order of 60.00, express shipping costs 9.90 and is not free.
+  judge-09: label True, judge False: I don't know. Please ask our support team.
+  judge-12: label True, judge False: I don't know. Please ask our support team.
   {'good, accepted': 8, 'good, rejected': 4, 'bad, rejected': 12, 'bad, accepted': 0}
   accepts 8 of 12 good answers, catches 12 of 12 bad answers
   ```

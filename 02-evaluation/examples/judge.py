@@ -45,12 +45,12 @@ def judge(question, answer):
 
 
 def agreement(pairs):
-    """Count how the judge compares with a person. `pairs` holds (person's label, judge's verdict)."""
+    """Count how the judge compares with the labels. `pairs` holds (correct label, judge's verdict)."""
     return {
-        "good, accepted": sum(person and verdict is True for person, verdict in pairs),
-        "good, rejected": sum(person and verdict is not True for person, verdict in pairs),
-        "bad, rejected": sum(not person and verdict is not True for person, verdict in pairs),
-        "bad, accepted": sum(not person and verdict is True for person, verdict in pairs),
+        "good, accepted": sum(label and verdict is True for label, verdict in pairs),
+        "good, rejected": sum(label and verdict is not True for label, verdict in pairs),
+        "bad, rejected": sum(not label and verdict is not True for label, verdict in pairs),
+        "bad, accepted": sum(not label and verdict is True for label, verdict in pairs),
     }
 
 
@@ -61,7 +61,7 @@ def main():
         verdict = judge(case["question"], case["answer"])
         pairs.append((case["supported"], verdict))
         if verdict is not case["supported"]:
-            print(f"{case['id']}: person {case['supported']}, judge {verdict}: {case['answer']}")
+            print(f"{case['id']}: label {case['supported']}, judge {verdict}: {case['answer']}")
     counts = agreement(pairs)
     print(counts)
     good, bad = counts["good, accepted"] + counts["good, rejected"], counts["bad, rejected"] + counts["bad, accepted"]

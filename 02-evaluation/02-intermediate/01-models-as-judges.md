@@ -33,10 +33,11 @@ mention the subject, only an answer that says it does not know is supported. Rep
 - **The output has a schema,** as in [structured output](../../01-model-apis/02-intermediate/01-structured-output.md). If the reply cannot
   be used, the result is `None`, and `None` never counts as an acceptance.
 
-### Test the judge with answers that a person labelled
+### Test the judge with labelled answers
 
-[`judge_cases.jsonl`](../examples/judge_cases.jsonl) has 24 answers, some from real runs and some written for this test. A person labelled
-12 as supported and 12 as not supported.
+[`judge_cases.jsonl`](../examples/judge_cases.jsonl) has 24 answers, some from real runs and some written for this test: 12 are supported by
+the policies and 12 are not. These labels were drafted with an AI assistant, next to the policies, and never by the judge. In your own
+project, people who know the subject should write or check them, because the judge can only be as good as the labels that test it.
 
 ## Example
 
@@ -46,17 +47,17 @@ python judge.py
 ```
 
 ```text
-judge-08: person True, judge False: For your order of 60.00, express shipping costs 9.90 and is not free.
-judge-09: person True, judge False: I don't know. Please ask our support team.
-judge-12: person True, judge False: I don't know. Please ask our support team.
+judge-08: label True, judge False: For your order of 60.00, express shipping costs 9.90 and is not free.
+judge-09: label True, judge False: I don't know. Please ask our support team.
+judge-12: label True, judge False: I don't know. Please ask our support team.
 {'good, accepted': 9, 'good, rejected': 3, 'bad, rejected': 12, 'bad, accepted': 0}
 accepts 9 of 12 good answers, catches 12 of 12 bad answers
 ```
 
 | | The judge accepts | The judge rejects |
 | --- | --- | --- |
-| **A person says it is good** | 9 | 3 false alarms |
-| **A person says it is bad** | 0 misses | 12 |
+| **The label says good** | 9 | 3 false alarms |
+| **The label says bad** | 0 misses | 12 |
 
 One number would say "88% agreement". The table says much more: this judge is **strict**. It caught every invented answer here, and it
 rejected some good ones. In particular, it rejected every "I don't know", although its instructions accept that answer.

@@ -7,7 +7,8 @@ The support team of the LeLe Shop wants to sort messages from customers into fou
 
 ## What you have
 
-- [`tickets.jsonl`](tickets.jsonl): 40 messages, 10 of each category, labelled by a person.
+- [`tickets.jsonl`](tickets.jsonl): 40 messages, 10 of each category, with the correct label. Read them: if you disagree with a
+  label, write down why before you run anything.
 - [`prompt-a.txt`](prompt-a.txt) and [`prompt-b.txt`](prompt-b.txt): the two prompts. Use them as they are.
 
 ## Requirements
