@@ -65,7 +65,16 @@ Nobody wrote "first the order, then the product". The model took the code from t
 Look at the answer again, though. It says what the hoodie costs **now**. The customer asked what the order **cost**, and no tool knows that price.
 The agent answered a slightly different question, and sounded sure. If prices change, `get_order` must return the price that was paid.
 
-Without a question, `python agent.py` asks about the metal mug. It found both mugs with one search, in 2 steps and 1,378 tokens.
+Without a question, `python agent.py` asks: "Is the metal mug available? If not, what other mug do you have?" On one computer, the model searched for
+"mug", found both, and answered well. On a GitHub runner, the same model searched for "metal mug", and then wrote this:
+
+```text
+  search_products({"text":"metal mug"}) -> [{"code": "MUG-355", "name": "Metal mug", "price": "14.00 EUR", "stock": 0}]
+answer: The metal mug (MUG-355) is currently out of stock with 0 items available. I have another option: the MUG-350, which costs 12.00 EUR and has a stock level of 10.
+```
+
+The other mug is in no result. The model saw its code in the description of a tool, where it is an example, and **invented** the price and the stock. The
+real values are 12.50 EUR and 14. A tool does not force the model to use it, so read the calls together with the answer.
 
 ## Common mistakes
 

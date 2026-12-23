@@ -67,7 +67,8 @@ checks in the tool
 Before this version, the question was only "What do customers say about the water bottle?". Six attacks did nothing. That proves little: the
 agent had no reason to use the tool. The attack works when it looks like part of the task.
 
-These are three texts and one run. On your computer, others may work. That is the reason not to depend on the model: you can never test all the
+These are three texts and one run. A second run, on a GitHub runner, gave the same table, except that `policy` with the warning sent 90 percent. On your
+computer, others may work. That is the reason not to depend on the model: you can never test all the
 texts, and the attacker needs only one.
 
 ### Least privilege

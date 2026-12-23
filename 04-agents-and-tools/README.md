@@ -62,4 +62,4 @@ depends on the one before, so your results can differ more than in the other top
 | Command | Needs | Checks |
 | --- | --- | --- |
 | `python -m unittest discover 04-agents-and-tools/tests` | The Python packages | The lesson code, with a script in place of the model. Runs on every pull request |
-| `04-agents-and-tools/tests/run-examples.sh` | The model, and about 8 minutes | Every example, and the grade of the challenge solution. Runs weekly on GitHub |
+| `04-agents-and-tools/tests/run-examples.sh` | The model, and about 4 to 7 minutes | Every example, and the grade of the challenge solution. Runs weekly on GitHub |
