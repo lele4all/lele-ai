@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Runs the examples of this topic against the real model of the sourced profile, and grades the challenge solution.
+# Runs the examples of this topic against the real model of the sourced profile, and grades the challenge
+# solution and the guided project.
 set -euo pipefail
 
 cd "$(dirname "$0")/../examples"
@@ -19,3 +20,4 @@ run python3 mcp_client.py
 run python3 injection.py
 run python3 approval.py <<< no
 run python3 ../02-intermediate/challenges/order-helper/check.py ../02-intermediate/solutions/order-helper/order_helper.py
+run ../02-intermediate/guided-project/tests/run-with-model.sh

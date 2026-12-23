@@ -8,11 +8,11 @@ Let a model act through tools, keep it inside limits you set, and make sure that
 | --- | --- | --- |
 | [00 — Prerequisites](00-prerequisites/README.md) | Confirm that your local model can request a tool | 20–30 min |
 | [01 — Beginner](01-beginner/README.md) | Write an agent loop by hand, with clear tools and hard limits | 3–4 h |
-| [02 — Intermediate](02-intermediate/README.md) | Serve and use tools over the Model Context Protocol (MCP), resist prompt injection, and ask a person before acting | 5–6 h, plus the challenge |
+| [02 — Intermediate](02-intermediate/README.md) | Serve and use tools over the Model Context Protocol (MCP), resist prompt injection, and ask a person before acting | 5–6 h, plus the challenge and the guided project |
 | [Interview preparation](interview/README.md) | Explain how you would limit and review what an agent does | 1–2 h |
 
-The guided project, the LeLe Shop assistant ([ADR-0004](../docs/adr/0004-guided-project-shop-assistant.md)), is the next step of level 02 and
-is not written yet. Level `03-advanced` (agent frameworks compared, remote MCP servers with authorization) is planned after the first milestone.
+The guided project of level 02 is the [LeLe Shop assistant](02-intermediate/guided-project/README.md), about 6 hours. Level `03-advanced` (agent frameworks
+compared, remote MCP servers with authorization) is planned after the first milestone.
 
 ## The idea
 
@@ -51,8 +51,8 @@ An assistant of the LeLe Shop that reads products, orders, and reviews. All the 
    [`03-retrieval`](../03-retrieval/README.md), but these lessons do not.
 2. Keep `models/start-ollama.sh` running in one terminal. In another, load the virtual environment and `source models/ollama.sh`.
 3. Run the commands from the folder `04-agents-and-tools/examples`, unless a lesson says otherwise.
-4. Finish level 02 with the [order helper challenge](02-intermediate/challenges/order-helper/README.md), then answer the
-   [interview questions](interview/README.md) out loud.
+4. Finish level 02 with the [order helper challenge](02-intermediate/challenges/order-helper/README.md) and the
+   [guided project](02-intermediate/guided-project/README.md), then answer the [interview questions](interview/README.md) out loud.
 
 The outputs are real, including the mistakes, and come from `qwen3.5:2b-q4_K_M` on Ollama 0.40.25. An agent makes several calls, and each one
 depends on the one before, so your results can differ more than in the other topics.
@@ -62,4 +62,5 @@ depends on the one before, so your results can differ more than in the other top
 | Command | Needs | Checks |
 | --- | --- | --- |
 | `python -m unittest discover 04-agents-and-tools/tests` | The Python packages | The lesson code, with a script in place of the model. Runs on every pull request |
-| `04-agents-and-tools/tests/run-examples.sh` | The model, and about 4 to 7 minutes | Every example, and the grade of the challenge solution. Runs weekly on GitHub |
+| The tests of the [guided project](02-intermediate/guided-project/steps/05-measure-and-test.md) | Its containers | The assistant, without a model. Runs when the project changes |
+| `04-agents-and-tools/tests/run-examples.sh` | The models, Docker, and about 10 minutes | Every example, the challenge solution, and the golden questions of the guided project. Runs weekly on GitHub |

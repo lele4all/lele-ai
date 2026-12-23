@@ -48,6 +48,8 @@ source 03-retrieval/database.sh
 python3 -m unittest discover 03-retrieval/tests
 # This one needs Python 3.11 or newer:
 python3 -m unittest discover 04-agents-and-tools/tests
+# The guided project, in 04-agents-and-tools/02-intermediate/guided-project (docker compose up -d --build --wait, source settings.sh):
+python3 -m unittest discover tests
 # With Ollama running and the model downloaded:
 source models/ollama.sh
 python3 models/check-models.py --runs 1

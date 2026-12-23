@@ -7,9 +7,12 @@ updates:
       interval: weekly
     commit-message:
       prefix: ci
-  # The API client, pinned in models/requirements.txt.
+  # The Python packages.
   - package-ecosystem: pip
-    directory: /models
+    directories:
+      - /models
+      - /04-agents-and-tools/02-intermediate/guided-project
+      - /04-agents-and-tools/02-intermediate/guided-project/catalog-mcp
     schedule:
       interval: monthly
     commit-message:
