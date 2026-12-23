@@ -34,7 +34,7 @@ and skips the levels that do not apply ([ADR-0001](docs/adr/0001-scope-topics-an
 | [`04-agents-and-tools`](04-agents-and-tools/README.md) | The agent loop, tool design, MCP, prompt injection, human approval, and the guided project |
 | [`05-ai-assisted-engineering`](05-ai-assisted-engineering/README.md) | Working with coding agents: instructions, tasks, review, and verification |
 
-Start with [`01-model-apis`](01-model-apis/README.md). The other topic READMEs list the lessons planned for levels `00` to `02`.
+Start with [`01-model-apis`](01-model-apis/README.md). `05-ai-assisted-engineering` lists the lessons planned for levels `00` to `02`.
 Progress is shown by level, not by maturity labels:
 
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
@@ -42,7 +42,7 @@ Progress is shown by level, not by maturity labels:
 | `01-model-apis` | ✅ | ✅ | ✅ | | | |
 | `02-evaluation` | ✅ | ✅ | ✅ | | | |
 | `03-retrieval` | ✅ | ✅ | ✅ | | | |
-| `04-agents-and-tools` | | | | | | |
+| `04-agents-and-tools` | ✅ | ✅ | 🚧 | | | |
 | `05-ai-assisted-engineering` | | | | | | |
 
 Legend: ✅ available · 🚧 in progress · blank: not started.
@@ -55,7 +55,7 @@ Levels `00` to `02` are designed to run on your own computer, for free, with **n
 | What | Setup |
 | --- | --- |
 | Model | A small open model served by [Ollama](models/README.md); hosted providers are optional |
-| Tools | Python 3, Docker |
+| Tools | Python 3 (3.11 or newer from `04-agents-and-tools` on), Docker |
 | Database | PostgreSQL with pgvector, in a container |
 | Memory | About 4 GB free while you study, or 6 GB before WSL2 starts on Windows ([how to check](models/README.md#memory)) |
 | Platform | Linux and Windows with WSL2; macOS is best effort |
@@ -65,8 +65,8 @@ The default model, Qwen3.5 2B, was chosen by the [model check](models/README.md#
 ## Interview preparation
 
 Each finished topic has an `interview/` folder with questions, the reasoning behind good answers, and likely follow-up questions.
-Start with [Model APIs](01-model-apis/interview/README.md), [Evaluation](02-evaluation/interview/README.md), and
-[Retrieval](03-retrieval/interview/README.md).
+Start with [Model APIs](01-model-apis/interview/README.md), [Evaluation](02-evaluation/interview/README.md),
+[Retrieval](03-retrieval/interview/README.md), and [Agents and tools](04-agents-and-tools/interview/README.md).
 
 ## Decisions
 

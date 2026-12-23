@@ -1,4 +1,6 @@
 # Client for the Chat Completions format. It works with any compatible server, including a local Ollama.
 openai==3.75.0
+# Model Context Protocol, used in 04-agents-and-tools. It needs Python 3.11, so older versions skip it.
+mcp==2.4.1; python_version >= "3.11"
 # Driver for PostgreSQL, used from 03-retrieval on.
 psycopg[binary]==3.3.11

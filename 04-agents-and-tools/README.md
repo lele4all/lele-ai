@@ -1,40 +1,65 @@
 # 04 — Agents and tools
 
-Let a model act through tools, keep it inside limits you set, and build the LeLe Shop assistant.
+Let a model act through tools, keep it inside limits you set, and make sure that a hostile text cannot use it against you.
 
 ## Levels
 
-The lessons are not written yet. This outline lists what each level will contain
-([ADR-0011](https://github.com/lele4all/lele-playground/blob/main/docs/adr/0011-repository-creation-and-work-in-progress-limit.md)).
+| Level | You will be able to | Estimated time |
+| --- | --- | --- |
+| [00 — Prerequisites](00-prerequisites/README.md) | Confirm that your local model can request a tool | 20–30 min |
+| [01 — Beginner](01-beginner/README.md) | Write an agent loop by hand, with clear tools and hard limits | 3–4 h |
+| [02 — Intermediate](02-intermediate/README.md) | Serve and use tools over the Model Context Protocol (MCP), resist prompt injection, and ask a person before acting | 5–6 h, plus the challenge |
+| [Interview preparation](interview/README.md) | Explain how you would limit and review what an agent does | 1–2 h |
 
-| Level | You will be able to |
-| --- | --- |
-| 00 — Prerequisites | Confirm that your local model can request a tool |
-| 01 — Beginner | Write an agent loop by hand, with clear tools and hard limits |
-| 02 — Intermediate | Serve and use tools over the Model Context Protocol (MCP), resist prompt injection, and ask a person before acting |
-| Interview preparation | Explain how you would limit and review what an agent does |
+The guided project, the LeLe Shop assistant ([ADR-0004](../docs/adr/0004-guided-project-shop-assistant.md)), is the next step of level 02 and
+is not written yet. Level `03-advanced` (agent frameworks compared, remote MCP servers with authorization) is planned after the first milestone.
 
-Level `03-advanced` (agent frameworks compared, remote MCP servers with authorization) is planned after the first milestone.
+## The idea
 
-## Planned lessons
+An **agent** is a loop. The model asks for a tool, your code runs it and returns the result, and the model decides what comes next, until it
+answers or your code stops it:
 
-### 00 — Prerequisites
+```mermaid
+flowchart LR
+    Q[Question] --> M[Model]
+    M -->|asks for a tool| G{Your code:<br/>is it allowed?<br/>is there a limit?}
+    G -->|runs it| T[Tool]
+    T -->|result or error| M
+    M -->|no more tools| A[Answer]
+    G -->|limit reached| S[Stop]
+```
 
-1. Tool call check.
+The model chooses the path. Your code decides what is possible. Every lesson of this topic moves one decision from the model to the code.
 
-### 01 — Beginner
+## The example
 
-1. The agent loop, by hand.
-2. Designing tools, and the errors they return.
-3. Limits on steps, time, and cost.
+An assistant of the LeLe Shop that reads products, orders, and reviews. All the lessons use the code in one folder, [`examples/`](examples).
 
-### 02 — Intermediate
+| File | What it does | Lesson |
+| --- | --- | --- |
+| `shop.py`, `shop_tools.py` | The data of the shop, and three tools that read it | 01, lesson 1 |
+| `agent.py` | The loop, with its limits | 01, lessons 1 and 3 |
+| `compare_tools.py` | The same tools with careless and with clear names and errors | 01, lesson 2 |
+| `limits.py` | A tool that never helps | 01, lesson 3 |
+| `catalog_server.py`, `mcp_client.py` | Tools in another program, over MCP | 02, lessons 1 and 2 |
+| `injection.py` | Hostile reviews against a tool that acts | 02, lesson 3 |
+| `approval.py` | A person decides before the action | 02, lesson 4 |
 
-1. A local MCP server.
-2. An MCP client.
-3. Prompt injection and least privilege.
-4. Human approval before an action.
+## How to work through this topic
 
-Challenge: add a tool to an agent, then prove that a hostile document cannot make the agent misuse it.
+1. Finish [`01-model-apis`](../01-model-apis/README.md) and [`02-evaluation`](../02-evaluation/README.md) first. The guided project will also need
+   [`03-retrieval`](../03-retrieval/README.md), but these lessons do not.
+2. Keep `models/start-ollama.sh` running in one terminal. In another, load the virtual environment and `source models/ollama.sh`.
+3. Run the commands from the folder `04-agents-and-tools/examples`, unless a lesson says otherwise.
+4. Finish level 02 with the [order helper challenge](02-intermediate/challenges/order-helper/README.md), then answer the
+   [interview questions](interview/README.md) out loud.
 
-Guided project: the LeLe Shop assistant ([ADR-0004](../docs/adr/0004-guided-project-shop-assistant.md)).
+The outputs are real, including the mistakes, and come from `qwen3.5:2b-q4_K_M` on Ollama 0.40.25. An agent makes several calls, and each one
+depends on the one before, so your results can differ more than in the other topics.
+
+## Tests
+
+| Command | Needs | Checks |
+| --- | --- | --- |
+| `python -m unittest discover 04-agents-and-tools/tests` | The Python packages | The lesson code, with a script in place of the model. Runs on every pull request |
+| `04-agents-and-tools/tests/run-examples.sh` | The model, and about 4 to 7 minutes | Every example, and the grade of the challenge solution. Runs weekly on GitHub |
