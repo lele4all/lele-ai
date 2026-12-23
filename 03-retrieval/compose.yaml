@@ -1,0 +1,25 @@
+# PostgreSQL with pgvector for the lessons of this topic. Only this computer can reach it.
+name: lele-retrieval
+
+services:
+  db:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    environment:
+      POSTGRES_DB: retrieval
+      POSTGRES_USER: learner
+      # Not a secret: the database holds only the example documents and accepts connections only from this computer.
+      POSTGRES_PASSWORD: local
+    ports:
+      - "127.0.0.1:5433:5432"
+    # The documents are small, so 256 MB is plenty, and it cannot take the memory the model needs.
+    mem_limit: 256m
+    volumes:
+      - data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "learner", "-d", "retrieval"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:

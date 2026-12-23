@@ -1,0 +1,32 @@
+{"id": "same-01", "kind": "same_words", "question": "How many days does express shipping take?", "evidence": "Express shipping takes 2 business days", "answer": ["2"]}
+{"id": "same-02", "kind": "same_words", "question": "How long is the warranty for hoodies?", "evidence": "Hoodies have a warranty of 6 months", "answer": ["6"]}
+{"id": "same-03", "kind": "same_words", "question": "Which payment methods does the shop accept?", "evidence": "accepts credit cards and bank transfers", "answer": ["credit card", "bank transfer"]}
+{"id": "same-04", "kind": "same_words", "question": "Can an opened sticker pack be returned?", "evidence": "Opened sticker packs and personalized items cannot be returned", "answer": ["cannot"]}
+{"id": "same-05", "kind": "same_words", "question": "How many discount codes can be used per order?", "evidence": "Only one discount code", "answer": ["one"]}
+{"id": "same-06", "kind": "same_words", "question": "When does the support team answer?", "evidence": "from Monday to Friday", "answer": ["Monday", "Friday"]}
+{"id": "same-07", "kind": "same_words", "question": "How long is an invoice available on the order page?", "evidence": "available on the order page for 12 months", "answer": ["12"]}
+{"id": "same-08", "kind": "same_words", "question": "Which countries does the shop ship to?", "evidence": "ships to Brazil and Portugal only", "answer": ["Brazil", "Portugal"]}
+{"id": "other-01", "kind": "other_words", "question": "I was out when the driver came. What happens to my parcel?", "evidence": "The courier tries two times", "answer": ["10"]}
+{"id": "other-02", "kind": "other_words", "question": "When do I get my cash back?", "evidence": "refunds the money within 7 business days", "answer": ["7"]}
+{"id": "other-03", "kind": "other_words", "question": "Can I swap my sweater for a bigger one?", "evidence": "does not exchange items", "answer": ["new order"]}
+{"id": "other-04", "kind": "other_words", "question": "My cup came in pieces. How soon must I tell you?", "evidence": "within 14 days of delivery", "answer": ["14"]}
+{"id": "other-05", "kind": "other_words", "question": "I typed the wrong street. Is it too late to fix it?", "evidence": "can be changed until the order is packed", "answer": ["packed"]}
+{"id": "other-06", "kind": "other_words", "question": "How do I erase my profile?", "evidence": "Customers can delete their account", "answer": ["profile page"]}
+{"id": "other-07", "kind": "other_words", "question": "Is there a number I can call?", "evidence": "There is no telephone support", "answer": ["no telephone|no phone|not have|no number|no, "]}
+{"id": "other-08", "kind": "other_words", "question": "Will the decals survive the rain?", "evidence": "They resist water and sunlight", "answer": ["resist|survive"]}
+{"id": "code-01", "kind": "code", "question": "What does PAY-204 mean?", "evidence": "The bank refused the payment", "answer": ["bank"]}
+{"id": "code-02", "kind": "code", "question": "What does PAY-240 mean?", "evidence": "The payment took too long", "answer": ["15"]}
+{"id": "code-03", "kind": "code", "question": "I see PAY-101. What should I do?", "evidence": "The card number is not valid", "answer": ["card number"]}
+{"id": "code-04", "kind": "code", "question": "What does SHP-017 mean?", "evidence": "The address is outside the delivery area", "answer": ["address"]}
+{"id": "code-05", "kind": "code", "question": "I see SHP-071. What should I do?", "evidence": "The postal code does not match the city", "answer": ["postal code"]}
+{"id": "code-06", "kind": "code", "question": "Can MUG-355 go in the microwave?", "evidence": "but not for the microwave", "answer": ["not"]}
+{"id": "code-07", "kind": "code", "question": "What is the price of BOT-750?", "evidence": "It costs 19.90", "answer": ["19.90"]}
+{"id": "code-08", "kind": "code", "question": "How much is MUG-350?", "evidence": "It costs 12.50", "answer": ["12.50"]}
+{"id": "none-01", "kind": "unknown", "question": "Do you offer a student discount?"}
+{"id": "none-02", "kind": "unknown", "question": "Can I pay in three installments?"}
+{"id": "none-03", "kind": "unknown", "question": "Do you have a store in Lisbon?"}
+{"id": "none-04", "kind": "unknown", "question": "Who founded the LeLe Shop?"}
+{"id": "none-05", "kind": "unknown", "question": "What does PAY-303 mean?"}
+{"id": "none-06", "kind": "unknown", "question": "Is the hoodie made of organic cotton?"}
+{"id": "none-07", "kind": "unknown", "question": "Do you sell gift cards?"}
+{"id": "none-08", "kind": "unknown", "question": "How heavy is the water bottle?"}

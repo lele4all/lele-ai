@@ -8,5 +8,7 @@ export LLM_PROFILE=hosted
 export LLM_BASE_URL=https://provider.example/v1
 export LLM_API_KEY=replace-me
 export LLM_MODEL=replace-me
+# Only for 03-retrieval. Not every provider has one, and its vector size must match DIMENSIONS in store.py.
+export LLM_EMBEDDING_MODEL=replace-me
 # Leave empty if the provider does not accept the reasoning_effort field.
 export LLM_REASONING_EFFORT=

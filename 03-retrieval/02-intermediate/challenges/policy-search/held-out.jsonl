@@ -1,0 +1,18 @@
+{"id": "same-1", "kind": "same_words", "question": "Can customers cancel an order at no cost?", "expected": "orders#cancel-an-order"}
+{"id": "same-2", "kind": "same_words", "question": "How much is the original shipping cost that is refunded?", "expected": "refunds#shipping-costs"}
+{"id": "same-3", "kind": "same_words", "question": "In which languages does the support team answer?", "expected": "support#languages"}
+{"id": "same-4", "kind": "same_words", "question": "Does the shop sell or share personal data?", "expected": "accounts#personal-data"}
+{"id": "same-5", "kind": "same_words", "question": "When does the customer receive an email with a tracking number?", "expected": "shipping#tracking"}
+{"id": "same-6", "kind": "same_words", "question": "Do orders of more than 50 units need a quote?", "expected": "orders#large-orders"}
+{"id": "other-1", "kind": "other_words", "question": "I can't log in because I don't remember my secret word.", "expected": "accounts#forgotten-password"}
+{"id": "other-2", "kind": "other_words", "question": "It is a birthday present. Will my friend see how much I spent?", "expected": "orders#gifts"}
+{"id": "other-3", "kind": "other_words", "question": "Who covers the postage if you sent me something I didn't ask for?", "expected": "damaged-items#who-pays-the-return-shipping"}
+{"id": "other-4", "kind": "other_words", "question": "I dropped my flask and it is dented. Will you replace it for free?", "expected": "warranty#what-is-not-covered"}
+{"id": "other-5", "kind": "other_words", "question": "Can I tumble dry the sweatshirt?", "expected": "products#lele-hoodie-hoo-100"}
+{"id": "other-6", "kind": "other_words", "question": "Where do I hand over the box that I am sending back?", "expected": "returns#how-to-return-an-item"}
+{"id": "code-1", "kind": "code", "question": "The page shows PAY-120.", "expected": "error-codes#error-pay-120"}
+{"id": "code-2", "kind": "code", "question": "Why do I get CRT-010?", "expected": "error-codes#error-crt-010"}
+{"id": "code-3", "kind": "code", "question": "Why do I get CRT-100?", "expected": "error-codes#error-crt-100"}
+{"id": "code-4", "kind": "code", "question": "Checkout stopped with SHP-107. Help!", "expected": "error-codes#error-shp-107"}
+{"id": "code-5", "kind": "code", "question": "Is STK-010 waterproof?", "expected": "products#sticker-pack-stk-010"}
+{"id": "code-6", "kind": "code", "question": "What does PAY-210 mean?", "expected": "error-codes#error-pay-210"}

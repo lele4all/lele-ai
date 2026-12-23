@@ -41,6 +41,7 @@ jobs:
           done
           source models/ollama.sh
           ollama pull "$LLM_MODEL"
+          ollama pull "$LLM_EMBEDDING_MODEL"
           ollama list | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Run the examples
         run: |
