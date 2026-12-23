@@ -1,0 +1,33 @@
+name: lesson-code
+
+# Tests the code of the lessons against a fake server (ADR-0005). They call no model and need no secret.
+
+on:
+  push:
+    branches: [main]
+    paths: ["0*/**", "models/requirements.txt", ".github/workflows/lesson-code.yml"]
+  pull_request:
+    paths: ["0*/**", "models/requirements.txt", ".github/workflows/lesson-code.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test the lesson code without a model
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ShellCheck
+        run: shellcheck --shell=bash 0*/*/examples/*.sh 0*/tests/*.sh
+      - name: Unit tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r models/requirements.txt
+          for tests in 0*/tests; do
+            "$RUNNER_TEMP/venv/bin/python" -m unittest discover "$tests"
+          done

@@ -34,12 +34,12 @@ and skips the levels that do not apply ([ADR-0001](docs/adr/0001-scope-topics-an
 | [`04-agents-and-tools`](04-agents-and-tools/README.md) | The agent loop, tool design, MCP, prompt injection, human approval, and the guided project |
 | [`05-ai-assisted-engineering`](05-ai-assisted-engineering/README.md) | Working with coding agents: instructions, tasks, review, and verification |
 
-The lessons are not written yet. Each topic README lists the lessons planned for levels `00` to `02`.
+Start with [`01-model-apis`](01-model-apis/README.md). The other topic READMEs list the lessons planned for levels `00` to `02`.
 Progress is shown by level, not by maturity labels:
 
 | Topic | 00 | 01 | 02 | 03 | 04 | 05 |
 | --- | :-: | :-: | :-: | :-: | :-: | :-: |
-| `01-model-apis` | | | | | | |
+| `01-model-apis` | ✅ | ✅ | ✅ | | | |
 | `02-evaluation` | | | | | | |
 | `03-retrieval` | | | | | | |
 | `04-agents-and-tools` | | | | | | |
@@ -52,7 +52,7 @@ Legend: ✅ available · 🚧 in progress · blank: not started.
 Levels `00` to `02` are designed to run on your own computer, for free, with **no account**
 ([ADR-0003](docs/adr/0003-local-models-and-provider-profiles.md)).
 
-| What | Planned setup |
+| What | Setup |
 | --- | --- |
 | Model | A small open model served by [Ollama](models/README.md); hosted providers are optional |
 | Tools | Python 3, Docker |
@@ -64,7 +64,8 @@ The default model, Qwen3.5 2B, was chosen by the [model check](models/README.md#
 
 ## Interview preparation
 
-Each topic will have an `interview/` folder with questions, the reasoning behind good answers, and likely follow-up questions.
+Each finished topic has an `interview/` folder with questions, the reasoning behind good answers, and likely follow-up questions.
+Start with [Model APIs](01-model-apis/interview/README.md).
 
 ## Decisions
 

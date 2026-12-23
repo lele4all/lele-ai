@@ -23,8 +23,9 @@ Chosen option: **1**.
 
 | When | What runs | Blocks a merge |
 | --- | --- | --- |
-| Pull requests and `main` | `docs-quality`; `models`: ShellCheck and the tests of the grading rules. Lesson code adds tests with a fake model and recorded responses | Yes |
-| On demand; weekly once lessons exist | `model-check`: the real local model on a GitHub-hosted runner | No |
+| Pull requests and `main` | `docs-quality`; `models`: ShellCheck and the tests of the grading rules; `lesson-code`: tests of the lesson code with a fake server | Yes |
+| Weekly, on demand, and when its scripts change | `lesson-examples`: every lesson example with the default local model, on a GitHub-hosted runner | No |
+| On demand, and when the check changes | `model-check`: the 40 tasks for each candidate model, on a GitHub-hosted runner | No |
 
 - **CI never calls a paid API and holds no provider key.**
 - Standard runners are [free for public repositories, with 4 CPUs, 16 GB of memory, and 14 GB of disk](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
