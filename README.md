@@ -57,7 +57,7 @@ Levels `00` to `02` are designed to run on your own computer, for free, with **n
 | Model | A small open model served by [Ollama](models/README.md); hosted providers are optional |
 | Tools | Python 3, Docker |
 | Database | PostgreSQL with pgvector, in a container |
-| Memory | About 4 GB free while you study, not only installed ([how to check](models/README.md#memory)) |
+| Memory | About 4 GB free while you study, or 6 GB before WSL2 starts on Windows ([how to check](models/README.md#memory)) |
 | Platform | Linux and Windows with WSL2; macOS is best effort |
 
 The default model, Qwen3.5 2B, was chosen by the [model check](models/README.md#the-model-check).

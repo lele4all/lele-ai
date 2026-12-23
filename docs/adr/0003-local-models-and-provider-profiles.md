@@ -57,6 +57,11 @@ each one scored higher in one of the two checks.
 Five more runs per task in a cloud container, limited to AVX2 instructions to resemble an older laptop, gave the default
 model 196 of 200, with a median of 3.7 s and a peak of 2.46 GB.
 
+**On the maintainer's laptop the default model passed too.** It is a 16 GB Windows laptop with an Intel Core i7-8550U and no
+GPU in use, running Ollama in WSL2, on 23 December 2026. Five runs per task gave 195 of 200 correct, a median of 6.1 s, a slowest
+answer of 16.9 s, and a peak of 2.46 GB. Windows had 4.8 GB available with Ubuntu running and fell to 1.5 GB during the
+check. Docker Desktop was closed, so running the model and PostgreSQL together there is not measured yet.
+
 - **The prompts were corrected before these runs, using failures of Qwen and Granite.** The first version gave an ambiguous
   instruction for questions the text does not answer, did not describe the categories, and did not forbid a currency symbol
   in prices. The 40 tasks and the thresholds did not change.
@@ -64,7 +69,6 @@ model 196 of 200, with a median of 3.7 s and a peak of 2.46 GB.
   runs.
 - **The memory margin is thin.** The default model peaked at 2.46 GB of the 2.5 GB allowed. A larger context would exceed it.
 - The script grades accuracy and speed. The workflow reports the memory peak, and a person compares it with the limit.
-- Speed on the maintainer's laptop is not measured yet.
 
 ### Limits of the shared format
 

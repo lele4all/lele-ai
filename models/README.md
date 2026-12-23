@@ -50,8 +50,16 @@ were measured on Linux without a GPU, with a 4,096-token context:
 | Embedding model, `qwen3-embedding:0.6b` | 1.2 GB, but never at the same time as the chat model |
 | Docker engine and an idle PostgreSQL with pgvector | about 0.2 GB |
 
-Windows, WSL2, and Docker Desktop add their own use, which is not in the table. Check what is free before you start: open
-Task Manager on Windows and read *Available* under *Performance → Memory*, or run `free -h` on Linux.
+WSL2 needs memory too. On a 16 GB Windows laptop with a few applications open, the available memory changed like this:
+
+| Moment | Available in Windows |
+| --- | --- |
+| WSL2 stopped | 6.7 GB |
+| Ubuntu running, no model | 4.8 GB |
+| Lowest point during the model check | 1.5 GB |
+
+So on Windows, plan for about 6 GB available before WSL2 starts. Docker Desktop was closed in that measurement, and it needs
+more. Check before you start: open Task Manager and read *Available* under *Performance → Memory*, or run `free -h` on Linux.
 
 If memory is short:
 
