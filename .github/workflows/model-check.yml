@@ -1,0 +1,75 @@
+name: model-check
+
+# Runs the 40 tasks of the model check against real local models (ADR-0003). Slow, so it never runs on every push:
+# - on demand, for any list of models;
+# - on pull requests that change the check itself, the tasks, or the Ollama version.
+
+on:
+  pull_request:
+    paths:
+      - "models/check-models.py"
+      - "models/tasks.json"
+      - "models/ollama.version"
+      - "models/install-ollama.sh"
+      - "models/start-ollama.sh"
+      - ".github/workflows/model-check.yml"
+  workflow_dispatch:
+    inputs:
+      models:
+        description: JSON list of Ollama model tags
+        default: '["qwen3.5:2b-q4_K_M", "granite4.2:3b", "qwen3.5:4b"]'
+      runs:
+        description: Times each task is repeated
+        default: "5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.model }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ${{ fromJSON(inputs.models || '["qwen3.5:2b-q4_K_M", "granite4.2:3b", "qwen3.5:4b"]') }}
+    env:
+      LLM_MODEL: ${{ matrix.model }}
+      RUNS: ${{ inputs.runs || '5' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Ollama and the client
+        run: |
+          models/install-ollama.sh "$RUNNER_TEMP/ollama"
+          echo "$RUNNER_TEMP/ollama/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r models/requirements.txt
+      - name: Start Ollama and download the model
+        run: |
+          nohup models/start-ollama.sh > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -fs http://127.0.0.1:11434/api/version > /dev/null && break
+            sleep 1
+          done
+          ollama pull "$LLM_MODEL"
+          ollama list | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the model check
+        run: |
+          set -o pipefail
+          source models/ollama.sh
+          # A model that misses the threshold is a result, not a broken build, so only a crash fails the job.
+          "$RUNNER_TEMP/venv/bin/python" models/check-models.py --runs "$RUNS" \
+            --output "$RUNNER_TEMP/result.json" | tee -a "$GITHUB_STEP_SUMMARY" || test -s "$RUNNER_TEMP/result.json"
+      - name: Report the peak memory of the model server
+        run: |
+          for pid in $(pgrep llama-server); do
+            awk '/VmHWM/ {printf "\nPeak memory of the model server: %.2f GB\n", $2 * 1024 / 1e9}' "/proc/$pid/status"
+          done | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Show the Ollama log
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/ollama.log"

@@ -1,0 +1,12 @@
+# Hosted profile (optional): any provider with a Chat Completions endpoint. IT CAN COST MONEY.
+# 1. Set a spending limit in the provider's console first.
+# 2. Copy this file: cp models/hosted.sh.example models/hosted.sh   (Git ignores the copy)
+# 3. Fill in the values from the provider's documentation, then: source models/hosted.sh
+# Never send private or customer data to a free tier: some providers use it to improve their products.
+
+export LLM_PROFILE=hosted
+export LLM_BASE_URL=https://provider.example/v1
+export LLM_API_KEY=replace-me
+export LLM_MODEL=replace-me
+# Leave empty if the provider does not accept the reasoning_effort field.
+export LLM_REASONING_EFFORT=
