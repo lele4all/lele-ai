@@ -59,8 +59,8 @@ All the lessons use the same 11 [policy documents](examples/documents) of the Le
 are never loaded at the same time. Docker needs memory too, so read [the memory advice](../models/README.md#memory) if your computer has 16 GB
 or less. These values come from a Linux container. The complete set was not measured on Windows with WSL2.
 
-The outputs are real, including the mistakes. The search gives the same result every time with the same model. The answers of the chat model
-can be different.
+The outputs are real, including the mistakes. On one computer, the search gives the same result every time. On another one, a few results can
+change places, because the calculations round differently. The answers of the chat model can change more.
 
 ## Tests
 

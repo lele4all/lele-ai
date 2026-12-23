@@ -94,9 +94,17 @@ evidence
 | Unanswerable questions refused | 6 of 8 | 8 of 8 |
 | Answerable questions answered correctly | 22 of 24 | 21 of 24 |
 
-The quote stopped the invented answer about installments, and cost one good answer. For a shop that is probably a good exchange: a wrong promise
-costs more than "please ask our support team". With 32 questions and one run, a difference of one or two answers is small, so do not
-call it proven.
+The quote stopped the invented answer about installments, and cost one good answer. The same measurement on a GitHub runner had the same
+direction and a higher price:
+
+| On another computer | `ask` | `evidence` |
+| --- | --- | --- |
+| Unanswerable questions refused | 7 of 8 | 8 of 8 |
+| Answerable questions answered correctly | 22 of 24 | 19 of 24 |
+
+So the quote refuses better and also refuses more good questions: here between one and three of 24. For a shop that can be a good exchange,
+because a wrong promise costs more than "please ask our support team". With 32 questions, differences this small are not proof. Measure with more
+questions before you decide.
 
 ### What a quote cannot do
 
@@ -115,7 +123,7 @@ A quote proves that the text is in the source. It does not prove that it answers
 
 ## Common mistakes
 
-- **Trusting "answer only from the sources" in the prompt.** It helps, and two of eight questions still got through.
+- **Trusting "answer only from the sources" in the prompt.** It helps, and one or two of the eight questions still got through.
 - **Measuring only correct answers.** An assistant that never refuses then looks better than it is.
 - **Refusing without a next step.** Send the customer to a person.
 - **Accepting a quote that is "almost" there.** If you relax the comparison, test it with invented quotes too.

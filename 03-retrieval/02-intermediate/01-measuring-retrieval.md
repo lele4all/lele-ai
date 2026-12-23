@@ -37,7 +37,8 @@ Two numbers describe the search:
 
 Recall decides if a good answer is **possible**. A higher place makes it easier, and lets you send fewer chunks.
 
-This measurement calls only the embedding model, so it takes a few seconds, and the result does not change from run to run.
+This measurement calls only the embedding model, so it takes a few seconds. On the same computer, the result does not change from run to run. On a GitHub
+runner, recall was the same as below and MRR differed by up to 0.03.
 
 ## Example
 
