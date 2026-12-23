@@ -38,11 +38,14 @@ The ecosystem-wide rules in [lele-playground/AGENTS.md](https://github.com/lele4
 ```bash
 npx markdownlint-cli2 "**/*.md"
 lychee --config lychee.toml --offline .
-shellcheck --shell=bash models/*.sh models/hosted.sh.example
-python3 -m unittest discover models     # needs the packages in models/requirements.txt
+shellcheck --shell=bash models/*.sh models/hosted.sh.example 0*/*/examples/*.sh 0*/tests/*.sh
+# These need the packages in models/requirements.txt, but no model:
+python3 -m unittest discover models
+python3 -m unittest discover 01-model-apis/tests
 # With Ollama running and the model downloaded:
 source models/ollama.sh
 python3 models/check-models.py --runs 1
+01-model-apis/tests/run-examples.sh
 ```
 
 ## Workflow

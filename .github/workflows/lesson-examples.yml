@@ -1,0 +1,52 @@
+name: lesson-examples
+
+# Runs every lesson example against the real local model, and grades the challenge solutions (ADR-0005).
+# Model answers vary, so this never blocks a merge: it runs weekly, on demand, and when these scripts change.
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+  pull_request:
+    paths: ["0*/tests/run-examples.sh", ".github/workflows/lesson-examples.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  run:
+    name: Run the examples with the default model
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Install Ollama and the client
+        run: |
+          models/install-ollama.sh "$RUNNER_TEMP/ollama"
+          echo "$RUNNER_TEMP/ollama/bin" >> "$GITHUB_PATH"
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r models/requirements.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Start Ollama and download the model
+        run: |
+          nohup models/start-ollama.sh > "$RUNNER_TEMP/ollama.log" 2>&1 &
+          for _ in $(seq 1 30); do
+            curl -fs http://127.0.0.1:11434/api/version > /dev/null && break
+            sleep 1
+          done
+          source models/ollama.sh
+          ollama pull "$LLM_MODEL"
+          ollama list | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Run the examples
+        run: |
+          source models/ollama.sh
+          for script in 0*/tests/run-examples.sh; do
+            "$script"
+          done
+      - name: Show the Ollama log
+        if: failure()
+        run: tail -n 100 "$RUNNER_TEMP/ollama.log"

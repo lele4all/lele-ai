@@ -1,0 +1,14 @@
+{
+  "1": {"status": "accepted", "total": "74.80"},
+  "2": {"status": "accepted", "total": "18.00"},
+  "3": {"status": "rejected"},
+  "4": {"status": "rejected"},
+  "5": {"status": "accepted", "total": "63.20"},
+  "6": {"status": "rejected"},
+  "7": {"status": "rejected"},
+  "8": {"status": "accepted", "total": "245.00"},
+  "9": {"status": "accepted", "total": "25.80"},
+  "10": {"status": "rejected"},
+  "11": {"status": "accepted", "total": "84.60"},
+  "12": {"status": "rejected"}
+}
