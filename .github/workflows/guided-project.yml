@@ -1,0 +1,50 @@
+name: guided-project
+
+# Starts the containers of the LeLe Shop assistant and tests the service without a model (ADR-0005). It needs no secret.
+# The golden questions with the real model run in lesson-examples.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "04-agents-and-tools/02-intermediate/guided-project/**"
+      - "03-retrieval/examples/documents/**"
+      - "models/requirements.txt"
+      - ".github/workflows/guided-project.yml"
+  pull_request:
+    paths:
+      - "04-agents-and-tools/02-intermediate/guided-project/**"
+      - "03-retrieval/examples/documents/**"
+      - "models/requirements.txt"
+      - ".github/workflows/guided-project.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test the assistant without a model
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 04-agents-and-tools/02-intermediate/guided-project
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: ShellCheck
+        run: shellcheck --shell=bash settings.sh tests/*.sh
+      - name: Start the containers
+        run: docker compose up -d --build --wait
+      - name: Test
+        run: |
+          python3 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --quiet -r ../../../models/requirements.txt -r requirements.txt
+          source settings.sh
+          "$RUNNER_TEMP/venv/bin/python" -m unittest discover tests
+      - name: Show the container logs
+        if: failure()
+        run: docker compose logs --tail 50

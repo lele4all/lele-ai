@@ -42,7 +42,7 @@ Progress is shown by level, not by maturity labels:
 | `01-model-apis` | ✅ | ✅ | ✅ | | | |
 | `02-evaluation` | ✅ | ✅ | ✅ | | | |
 | `03-retrieval` | ✅ | ✅ | ✅ | | | |
-| `04-agents-and-tools` | ✅ | ✅ | 🚧 | | | |
+| `04-agents-and-tools` | ✅ | ✅ | ✅ | | | |
 | `05-ai-assisted-engineering` | | | | | | |
 
 Legend: ✅ available · 🚧 in progress · blank: not started.

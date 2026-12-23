@@ -39,3 +39,8 @@ Exercises for every lesson, with solutions, are in [exercises/](exercises/README
 
 [Order helper](challenges/order-helper/README.md): add a tool to an agent, then prove that a hostile document cannot make the agent misuse it. The
 [reference solution](solutions/order-helper/README.md) is there for afterwards.
+
+## Guided project
+
+[The LeLe Shop assistant](guided-project/README.md): one service that uses the four topics so far. It answers from the catalog and the policies, and drafts
+tickets that a person approves. About 6 hours, in five steps.

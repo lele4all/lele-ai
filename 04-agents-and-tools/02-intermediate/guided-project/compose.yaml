@@ -1,0 +1,80 @@
+# Everything around the assistant: the catalog of the shop, its MCP server, and the database of the assistant.
+# The passwords are not secrets: the data is an example, and every port is open only on this computer.
+name: lele-assistant
+
+services:
+  catalog:
+    # Published by lele-docker. To build it yourself, see step 1.
+    image: ${CATALOG_IMAGE:-ghcr.io/lele4all/lele-shop-catalog:1.0.0@sha256:2fed9224c195067c9057263052406f568bb0c44e702201d9d5b4722e93e0baa1}
+    environment:
+      DB_HOST: catalog-db
+      POSTGRES_USER: catalog
+      POSTGRES_DB: catalog
+      POSTGRES_PASSWORD: local
+    depends_on:
+      catalog-db:
+        condition: service_healthy
+    networks: [shop, catalog-data]
+    mem_limit: 256m
+
+  catalog-db:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    environment:
+      POSTGRES_USER: catalog
+      POSTGRES_DB: catalog
+      POSTGRES_PASSWORD: local
+    volumes:
+      - catalog-data:/var/lib/postgresql
+      - ./db/catalog.sql:/docker-entrypoint-initdb.d/catalog.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "catalog", "-d", "catalog"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    networks: [catalog-data]
+    mem_limit: 256m
+
+  catalog-mcp:
+    build: catalog-mcp
+    environment:
+      CATALOG_URL: http://catalog:8000
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      catalog:
+        condition: service_healthy
+    networks: [shop]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+
+  assistant-db:
+    image: pgvector/pgvector:1.0.0-pg18@sha256:63e9cea029fb69c2afb405eadc3e39e40d0619028d7745d203c04fd3352d3f2d
+    environment:
+      POSTGRES_USER: assistant
+      POSTGRES_DB: assistant
+      POSTGRES_PASSWORD: local
+    ports:
+      - "127.0.0.1:5434:5432"
+    volumes:
+      - assistant-data:/var/lib/postgresql
+      - ./db/assistant.sql:/docker-entrypoint-initdb.d/assistant.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "assistant", "-d", "assistant"]
+      interval: 2s
+      timeout: 5s
+      retries: 30
+    networks: [assistant-data]
+    mem_limit: 256m
+
+networks:
+  shop:
+  # No route to the internet or to other containers.
+  catalog-data:
+    internal: true
+  assistant-data:
+
+volumes:
+  catalog-data:
+  assistant-data:
