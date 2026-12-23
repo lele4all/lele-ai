@@ -1,0 +1,1 @@
+Classify the customer's message. Reply with one word: damaged, delivery, payment, or product_question.

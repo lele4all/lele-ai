@@ -1,0 +1,8 @@
+LeLe Shop policies
+
+Returns: customers can return items within 30 days of delivery. Opened sticker packs cannot be returned.
+Refunds: the shop refunds the money within 7 business days after the item reaches the warehouse.
+Return shipping: the shop pays when the item arrived damaged or was the wrong item. In every other case, the customer pays.
+Shipping: the shop ships to Brazil and Portugal only. Standard shipping takes 5 business days and costs 4.90. It is free for orders of 50.00 or more. Express shipping takes 2 business days and always costs 9.90.
+Payment: the shop accepts credit cards and bank transfers. Orders paid by bank transfer are shipped after the payment arrives.
+Support: the support team answers from Monday to Friday, from 9:00 to 18:00.

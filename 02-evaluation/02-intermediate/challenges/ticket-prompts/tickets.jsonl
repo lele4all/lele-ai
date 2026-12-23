@@ -1,0 +1,40 @@
+{"id": "ticket-01", "text": "My mug arrived in pieces.", "category": "damaged"}
+{"id": "ticket-02", "text": "My package was supposed to arrive last Monday.", "category": "delivery"}
+{"id": "ticket-03", "text": "I was charged twice for the same order.", "category": "payment"}
+{"id": "ticket-04", "text": "Is the mug safe for the microwave?", "category": "product_question"}
+{"id": "ticket-05", "text": "The zipper of my hoodie was broken when I opened the package.", "category": "damaged"}
+{"id": "ticket-06", "text": "The tracking page has not changed for a week.", "category": "delivery"}
+{"id": "ticket-07", "text": "My card was refused, but the money left my account.", "category": "payment"}
+{"id": "ticket-08", "text": "How many stickers come in a pack?", "category": "product_question"}
+{"id": "ticket-09", "text": "The water bottle leaks from the bottom.", "category": "damaged"}
+{"id": "ticket-10", "text": "Where is my order 2210?", "category": "delivery"}
+{"id": "ticket-11", "text": "The invoice shows 59.00 and I paid 49.00.", "category": "payment"}
+{"id": "ticket-12", "text": "Does the hoodie shrink when washed?", "category": "product_question"}
+{"id": "ticket-13", "text": "Two stickers in the pack were torn.", "category": "damaged"}
+{"id": "ticket-14", "text": "The courier says it was delivered, but I have nothing here.", "category": "delivery"}
+{"id": "ticket-15", "text": "I cancelled the order and still see the charge.", "category": "payment"}
+{"id": "ticket-16", "text": "What is the capacity of the water bottle?", "category": "product_question"}
+{"id": "ticket-17", "text": "There is a big stain on the hoodie I received today.", "category": "damaged"}
+{"id": "ticket-18", "text": "I ordered express and it is already day five.", "category": "delivery"}
+{"id": "ticket-19", "text": "My bank transfer from Friday is not confirmed.", "category": "payment"}
+{"id": "ticket-20", "text": "Do you have the hoodie in green?", "category": "product_question"}
+{"id": "ticket-21", "text": "The print on my mug is scratched.", "category": "damaged"}
+{"id": "ticket-22", "text": "My neighbor's order came, and mine, from the same day, did not.", "category": "delivery"}
+{"id": "ticket-23", "text": "Why did you take 4.90 more than the total on the page?", "category": "payment"}
+{"id": "ticket-24", "text": "Are the stickers waterproof?", "category": "product_question"}
+{"id": "ticket-25", "text": "The box was fine, but the bottle inside is dented.", "category": "damaged"}
+{"id": "ticket-26", "text": "It has been twelve days. Did you forget me?", "category": "delivery"}
+{"id": "ticket-27", "text": "The refund has not appeared on my card.", "category": "payment"}
+{"id": "ticket-28", "text": "What is the mug made of?", "category": "product_question"}
+{"id": "ticket-29", "text": "One sleeve of the hoodie is longer than the other.", "category": "damaged"}
+{"id": "ticket-30", "text": "The package went to my old address.", "category": "delivery"}
+{"id": "ticket-31", "text": "I need the receipt with my company's name.", "category": "payment"}
+{"id": "ticket-32", "text": "Will the bottle fit in a bicycle holder?", "category": "product_question"}
+{"id": "ticket-33", "text": "The handle fell off the first time I used the mug.", "category": "damaged"}
+{"id": "ticket-34", "text": "Can you tell me when my hoodie will get here?", "category": "delivery"}
+{"id": "ticket-35", "text": "The discount was not taken off the final price.", "category": "payment"}
+{"id": "ticket-36", "text": "Is the hoodie warm enough for winter?", "category": "product_question"}
+{"id": "ticket-37", "text": "The stickers have no glue at all.", "category": "damaged"}
+{"id": "ticket-38", "text": "The tracking number you sent does not exist.", "category": "delivery"}
+{"id": "ticket-39", "text": "There is a charge from your shop that I do not recognize.", "category": "payment"}
+{"id": "ticket-40", "text": "Can I write on the stickers with a pen?", "category": "product_question"}

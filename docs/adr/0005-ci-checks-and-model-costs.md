@@ -33,6 +33,10 @@ Chosen option: **1**.
 - A lesson that can use a hosted provider shows the expected cost and tells learners to set a spending limit first.
 - The Ollama version, model tags, and prices are reviewed every quarter.
 
+**Update, 2026-12-23:** the weekly `lesson-examples` run also applies the score thresholds of
+[`02-evaluation`](../../02-evaluation/02-intermediate/03-score-thresholds-in-ci.md), as [ADR-0002](0002-definition-of-levels-complete.md)
+requires. When the weekly run fails, it opens an issue or comments on the open one. It still does not block a merge.
+
 ### Consequences
 
 - Good, because pull requests are repeatable and work from forks.
