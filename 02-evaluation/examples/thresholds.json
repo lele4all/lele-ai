@@ -1,0 +1,4 @@
+{
+  "minimum": {"all": 0.55, "fact": 0.75, "unknown": 0.35},
+  "must_pass": ["fact-01", "fact-03"]
+}

@@ -7,3 +7,5 @@ __pycache__/
 models/hosted.sh
 # Output of the model check
 models/results/
+# Output of the evaluation lessons
+02-evaluation/examples/results/

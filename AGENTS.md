@@ -42,10 +42,12 @@ shellcheck --shell=bash models/*.sh models/hosted.sh.example 0*/*/examples/*.sh 
 # These need the packages in models/requirements.txt, but no model:
 python3 -m unittest discover models
 python3 -m unittest discover 01-model-apis/tests
+python3 -m unittest discover 02-evaluation/tests
 # With Ollama running and the model downloaded:
 source models/ollama.sh
 python3 models/check-models.py --runs 1
 01-model-apis/tests/run-examples.sh
+02-evaluation/tests/run-examples.sh
 ```
 
 ## Workflow

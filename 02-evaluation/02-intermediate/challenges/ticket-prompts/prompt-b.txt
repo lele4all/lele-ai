@@ -1,0 +1,5 @@
+Classify the customer's message. Reply with one word:
+damaged - the item arrived broken or with a defect
+delivery - the package is late, lost, or went to the wrong place
+payment - a problem with a charge, a refund, or an invoice
+product_question - a question about an item before buying it

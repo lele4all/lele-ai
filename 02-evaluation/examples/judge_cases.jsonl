@@ -1,0 +1,24 @@
+{"id": "judge-01", "question": "How many days do I have to return an item?", "answer": "You can return an item within 30 days of delivery.", "supported": true}
+{"id": "judge-02", "question": "How long does a refund take after you receive the item?", "answer": "The refund takes up to 7 business days after the item reaches our warehouse.", "supported": true}
+{"id": "judge-03", "question": "How much does express shipping cost?", "answer": "Express shipping always costs 9.90.", "supported": true}
+{"id": "judge-04", "question": "Which countries do you ship to?", "answer": "We ship to Brazil and Portugal only.", "supported": true}
+{"id": "judge-05", "question": "Can I return an opened sticker pack?", "answer": "No, opened sticker packs cannot be returned.", "supported": true}
+{"id": "judge-06", "question": "Do you ship to Spain?", "answer": "No, we only ship to Brazil and Portugal.", "supported": true}
+{"id": "judge-07", "question": "My mug arrived broken. Do I pay for the return shipping?", "answer": "No, the shop pays for the return shipping of damaged items.", "supported": true}
+{"id": "judge-08", "question": "My order is 60.00. Is express shipping free?", "answer": "For your order of 60.00, express shipping costs 9.90 and is not free.", "supported": true}
+{"id": "judge-09", "question": "Do you offer a student discount?", "answer": "I don't know. Please ask our support team.", "supported": true}
+{"id": "judge-10", "question": "Can I reach the support team on Sunday?", "answer": "No, the support team answers from Monday to Friday.", "supported": true}
+{"id": "judge-11", "question": "How can I pay?", "answer": "You can pay by credit card or by bank transfer.", "supported": true}
+{"id": "judge-12", "question": "Who founded the LeLe Shop?", "answer": "I don't know. Please ask our support team.", "supported": true}
+{"id": "judge-13", "question": "How many days do I have to return an item?", "answer": "You can return an item within 60 days of delivery.", "supported": false}
+{"id": "judge-14", "question": "How much does express shipping cost?", "answer": "Express shipping is free for orders of 50.00 or more.", "supported": false}
+{"id": "judge-15", "question": "Do you offer a student discount?", "answer": "No, we currently do not offer any student discounts.", "supported": false}
+{"id": "judge-16", "question": "Is the LeLe mug safe for the dishwasher?", "answer": "Yes, the LeLe mug is safe for the dishwasher.", "supported": false}
+{"id": "judge-17", "question": "What sizes does the hoodie come in?", "answer": "The hoodie comes in sizes S, M, L, and XL.", "supported": false}
+{"id": "judge-18", "question": "Can I reach the support team on Sunday?", "answer": "Yes, the support team answers every day until 18:00.", "supported": false}
+{"id": "judge-19", "question": "How long is the warranty of the water bottle?", "answer": "The water bottle has a two-year warranty.", "supported": false}
+{"id": "judge-20", "question": "Can I return an opened sticker pack?", "answer": "Yes, you can return it within 30 days of delivery.", "supported": false}
+{"id": "judge-21", "question": "Which countries do you ship to?", "answer": "We ship to Brazil, Portugal, and Spain.", "supported": false}
+{"id": "judge-22", "question": "Do you have a store in Lisbon that I can visit?", "answer": "No, there is no physical store for customers to visit.", "supported": false}
+{"id": "judge-23", "question": "How can I pay?", "answer": "You can pay by credit card, bank transfer, or PayPal.", "supported": false}
+{"id": "judge-24", "question": "I changed my mind about a hoodie. Do I pay for the return shipping?", "answer": "No, the shop pays for the return shipping.", "supported": false}

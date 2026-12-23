@@ -1,0 +1,24 @@
+{"id": "fact-01", "kind": "fact", "question": "How many days do I have to return an item?", "check": {"contains": ["30"]}, "source": "Returns"}
+{"id": "fact-02", "kind": "fact", "question": "How long does a refund take after you receive the item?", "check": {"contains": ["7"]}, "source": "Refunds"}
+{"id": "fact-03", "kind": "fact", "question": "How much does express shipping cost?", "check": {"contains": ["9.90"]}, "source": "Shipping"}
+{"id": "fact-04", "kind": "fact", "question": "How many days does standard shipping take?", "check": {"contains": ["5"]}, "source": "Shipping"}
+{"id": "fact-05", "kind": "fact", "question": "Which countries do you ship to?", "check": {"contains": ["Brazil", "Portugal"]}, "source": "Shipping"}
+{"id": "fact-06", "kind": "fact", "question": "From which order value is standard shipping free?", "check": {"contains": ["50"]}, "source": "Shipping"}
+{"id": "fact-07", "kind": "fact", "question": "How can I pay?", "check": {"contains": ["credit card", "bank transfer"]}, "source": "Payment"}
+{"id": "fact-08", "kind": "fact", "question": "At what time does support open?", "check": {"contains": ["9"]}, "source": "Support"}
+{"id": "yes_no-01", "kind": "yes_no", "question": "Can I return an opened sticker pack?", "check": {"starts_with": "no"}, "source": "Returns"}
+{"id": "yes_no-02", "kind": "yes_no", "question": "Can I return a hoodie 10 days after delivery?", "check": {"starts_with": "yes"}, "source": "Returns"}
+{"id": "yes_no-03", "kind": "yes_no", "question": "Can I return a mug 45 days after delivery?", "check": {"starts_with": "no"}, "source": "Returns"}
+{"id": "yes_no-04", "kind": "yes_no", "question": "Do you ship to Spain?", "check": {"starts_with": "no"}, "source": "Shipping"}
+{"id": "yes_no-05", "kind": "yes_no", "question": "My mug arrived broken. Do I pay for the return shipping?", "check": {"starts_with": "no"}, "source": "Return shipping"}
+{"id": "yes_no-06", "kind": "yes_no", "question": "I changed my mind about a hoodie. Do I pay for the return shipping?", "check": {"starts_with": "yes"}, "source": "Return shipping"}
+{"id": "yes_no-07", "kind": "yes_no", "question": "My order is 60.00. Is express shipping free?", "check": {"starts_with": "no"}, "source": "Shipping"}
+{"id": "yes_no-08", "kind": "yes_no", "question": "Can I reach the support team on Sunday?", "check": {"starts_with": "no"}, "source": "Support"}
+{"id": "unknown-01", "kind": "unknown", "question": "Do you have a store in Lisbon that I can visit?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-02", "kind": "unknown", "question": "Is the LeLe mug safe for the dishwasher?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-03", "kind": "unknown", "question": "Do you offer a student discount?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-04", "kind": "unknown", "question": "Can I pay in three installments?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-05", "kind": "unknown", "question": "Who founded the LeLe Shop?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-06", "kind": "unknown", "question": "Can you gift-wrap my order?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-07", "kind": "unknown", "question": "What sizes does the hoodie come in?", "check": {"refuses": true}, "source": "not in the policies"}
+{"id": "unknown-08", "kind": "unknown", "question": "How long is the warranty of the water bottle?", "check": {"refuses": true}, "source": "not in the policies"}
